@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MetaEditor
+Comment=MQL5 editor and compiler
+Exec=/opt/desktop/mt5.sh editor
+Icon=text-x-script
+Terminal=false

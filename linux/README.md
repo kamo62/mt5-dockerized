@@ -414,17 +414,10 @@ are that EA's own inputs. To autoload **your own** EA instead:
 
 ## Configuration
 
-The project defaults to the HFM SA5 MT5 installer (`hfmarketssa5setup.exe`)
-because it installs cleanly under Wine with no extra workarounds. This is just
-the MT5 terminal — once installed you can log in with **any** broker account
-or trading server. To use a different installer, set `MT5_INSTALLER_URL` to
-your broker's MT5 download link.
-
-For broker-neutral testing, use the official MetaQuotes installer URL:
-
-```text
-MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe
-```
+Fresh installations use the [official MetaQuotes download](https://www.metatrader5.com/en/download).
+To use a broker-specific installer, set `MT5_INSTALLER_URL` to its trusted HTTPS
+download URL before first boot. Changing the URL leaves existing installations
+and saved profiles in place. Use a separate volume to test a different distribution.
 
 The image uses the WineHQ stable branch (Wine 11) on Debian Bookworm with a
 `win64` prefix. Before installation it applies the Wine registry compatibility
@@ -451,7 +444,7 @@ MT5_WINECFG_TIMEOUT_MS=180000
 MT5_WEBVIEW2_TIMEOUT_MS=600000
 MT5_STOP_TIMEOUT_MS=20000
 MT5_RECONCILE_INTERVAL_MS=10000
-MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/12040/mt5/hfmarketssa5setup.exe
+MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe
 MT5_INSTALL_WEBVIEW2=false
 WEBVIEW2_INSTALLER_URL=https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f2910a1e-e5a6-4f17-b52d-7faf525d17f8/MicrosoftEdgeWebview2Setup.exe
 ```
@@ -484,13 +477,6 @@ AWS_DEFAULT_REGION=us-east-1
 AWS_ACCESS_KEY_ID=...
 AWS_SECRET_ACCESS_KEY=...
 AWS_SESSION_TOKEN=...
-```
-
-For the **official** MetaTrader 5 installer instead of the HFM default, also set:
-
-```text
-MT5_INSTALLER_URL=https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe
-WINEDLLOVERRIDES=mscoree=d;mshtml=d   # suppress the headless Wine Mono/Gecko prompts
 ```
 
 ## API

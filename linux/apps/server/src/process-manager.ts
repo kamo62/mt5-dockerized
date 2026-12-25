@@ -36,7 +36,7 @@ import {
 import { STARTUP_PERIODS, StartupControlStore, type StartupSettings } from "./startup-control";
 
 const defaultMt5Url =
-  "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe";
+  "https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe";
 const defaultWebViewUrl =
   "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/f2910a1e-e5a6-4f17-b52d-7faf525d17f8/MicrosoftEdgeWebview2Setup.exe";
 

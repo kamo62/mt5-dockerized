@@ -1,13 +1,30 @@
 # MT5 Dockerized
 
-Current source version: `3.1.0`.
+## Browser desktop · 4.0.0-alpha.2
 
-This repo runs MetaTrader 5 from Docker. The current preferred setup is the
-Linux/Wine container in `linux/`: it auto-installs MT5 unattended on first boot,
-gives you a browser-accessible MT5 desktop, a small control UI, a self-healing
-desktop supervisor, a Docker healthcheck, EA upload support, optional EA
-autoload through MT5's own `common.ini`, an optional S3 sync for exported tick
-CSVs, and a raw VNC endpoint for local streaming tools.
+Run the official MetaTrader 5 terminal and MetaEditor under Wine on Linux.
+Selkies streams the Openbox desktop to your browser. The home volume keeps
+your settings and files across container replacements.
+
+```bash
+cd linux/desktop
+docker compose up -d --build
+```
+
+Open [the local desktop](http://127.0.0.1:17443/). For remote use, follow
+the [desktop guide](linux/desktop/README.md) to configure an SSH tunnel or an
+authenticated HTTPS proxy. Keep the unauthenticated port on loopback.
+
+Drag a folder from your computer into the browser. Open **Uploads** in the
+remote taskbar and copy files from there into the appropriate subfolders of
+`/config/MT5/MQL5`. Text clipboard sync is separate from file transfers.
+
+## Other deployment options
+
+The following Control Room instructions apply to the separate Compose project
+in `linux/`. Use it for noVNC, raw VNC, managed startup or S3 sync. The two
+projects use separate volumes. Starting the desktop does not migrate accounts,
+profiles or EAs from Control Room.
 
 The Windows container in `windows/` is still available, but treat it as the
 fallback. Use it only when you really need Windows compatibility, because it
@@ -59,10 +76,7 @@ windows/
   Windows 11 setup using dockur/windows for full Windows MT5 compatibility.
 ```
 
-## Recommendation
-
-Start with Linux/Wine for custom EAs that you compile yourself. The working
-setup here is:
+## Running custom EAs in Control Room
 
 1. Run the Linux container — it auto-installs MT5 unattended (`mt5setup.exe
    /auto`) and auto-launches it. No clicking required.
@@ -253,22 +267,10 @@ enabled.
 
 ## Installer Choice
 
-The Linux Compose file defaults to the HFM SA5 MT5 installer because it has
-installed cleanly under Wine:
-
-```text
-https://download.terminal.free/cdn/web/12040/mt5/hfmarketssa5setup.exe
-```
-
-This is still just an MT5 terminal. After installation, you can log in with the
-broker/server you need, unless that broker-branded terminal blocks it.
-
-For broker-neutral testing, set `MT5_INSTALLER_URL` to the official MetaQuotes
-installer:
-
-```text
-MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe
-```
+Fresh installations use the [official MetaQuotes download](https://www.metatrader5.com/en/download).
+To use a broker-specific installer, set `MT5_INSTALLER_URL` to its trusted HTTPS
+download URL before first boot. Changing the URL leaves existing installations
+and saved profiles in place. Use a separate volume to test a different distribution.
 
 The Linux image uses the WineHQ stable branch (Wine 11) on Debian Bookworm with
 a `win64` prefix. The image applies the Wine registry compatibility settings
@@ -307,7 +309,7 @@ MT5_DATA_DIR=/path/to/linux-mt5-data
 PUBLIC_NOVNC_URL=http://<host-ip>:17080/vnc.html?autoconnect=1&resize=scale&path=websockify
 ENABLE_AUDIO=false
 AUTO_INSTALL_MT5=true
-MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/12040/mt5/hfmarketssa5setup.exe
+MT5_INSTALLER_URL=https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/mt5setup.exe
 MT5_INSTALL_WEBVIEW2=false
 ```
 

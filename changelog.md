@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
+
+- Default new desktop and Control Room installations to the official MetaQuotes
+  installer. Keep broker overrides and existing volumes intact.
+- Configure the desktop proxy origin locally with SELKIES_ALLOWED_ORIGINS.
+
+## 4.0.0-alpha.1 - 2026-12-25 (Major prerelease)
+
+- Add an isolated browser desktop with Selkies clipboard and file transfers,
+  a lightweight Openbox session, and portable Wine launchers for MT5 and MetaEditor.
+  This variant omits the Control Room API and raw VNC. The stable Compose
+  service and volume remain unchanged.
+
 ## 3.1.0 - 2026-11-13 (Minor)
 
 Release impact: Minor because Control Room adds persistent next-launch startup

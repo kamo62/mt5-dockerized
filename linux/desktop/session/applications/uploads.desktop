@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Uploads
+Comment=Files sent from the browser
+Exec=/opt/desktop/session.sh uploads
+Icon=folder-download
+Terminal=false

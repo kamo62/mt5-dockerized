@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MetaTrader 5
+Comment=Trading terminal
+Exec=/opt/desktop/mt5.sh terminal
+Icon=office-chart-line
+Terminal=false
