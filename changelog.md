@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Default Selkies to browser-sized rendering at 96 DPI on high-density displays.
+
 ## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
 
 - Default new desktop and Control Room installations to the official MetaQuotes
