@@ -89,15 +89,9 @@ boot.
 
 ## MT5 Install
 
-Download and install your broker's MT5 installer inside Windows. The Linux
-setup defaults to the HFM SA5 build but that is not required — pick any
-broker or server. Once installed you can log in with any account.
-
-For HFM:
-
-```text
-https://download.terminal.free/cdn/web/12040/mt5/hfmarketssa5setup.exe
-```
+Inside Windows, download and run the
+[official MetaTrader 5 installer](https://www.metatrader5.com/en/download).
+If your broker requires its own distribution, use its installer instead.
 
 ## Expert Advisors
 

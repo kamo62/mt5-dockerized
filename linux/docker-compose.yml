@@ -43,7 +43,7 @@ services:
       # (mt5setup.exe /auto) with no GUI click-through. Set to "false" if you
       # prefer to click Install in the control UI yourself.
       AUTO_INSTALL_MT5: "${AUTO_INSTALL_MT5:-true}"
-      MT5_INSTALLER_URL: "${MT5_INSTALLER_URL:-https://download.terminal.free/cdn/web/12040/mt5/hfmarketssa5setup.exe}"
+      MT5_INSTALLER_URL: "${MT5_INSTALLER_URL:-}"
       MT5_INSTALL_WEBVIEW2: "${MT5_INSTALL_WEBVIEW2:-false}"
       WEBVIEW2_INSTALLER_URL: "${WEBVIEW2_INSTALLER_URL:-}"
       # ============================================================
@@ -52,9 +52,7 @@ services:
       # docker-compose.override.yml). See docker-compose.override.yml.example.
       # ============================================================
       #
-      # --- Official MetaTrader 5 installer (instead of the HFM default) ---
-      # The image uses the tested WineHQ stable runtime (Wine 11).
-      # MT5_INSTALLER_URL: "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe"
+      # Optional Wine compatibility setting for unattended setup.
       # WINEDLLOVERRIDES: "mscoree=d;mshtml=d"   # suppress headless Mono/Gecko prompts
       #
       # --- Pre-config: auto-apply MT5 startup config + autoload an EA ---

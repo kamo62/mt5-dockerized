@@ -1,0 +1,48 @@
+name: mt5-desktop-alpha
+services:
+  desktop:
+    build: .
+    image: linux-mt5-desktop:4.0.0-alpha.2
+    platform: linux/amd64
+    container_name: HF-MT5-Desktop
+    restart: "no"
+    cpus: 1.5
+    mem_limit: 1280m
+    memswap_limit: 1280m
+    shm_size: 256m
+    pids_limit: 512
+    stop_grace_period: 45s
+    ports:
+      - "127.0.0.1:17443:3000"
+    volumes:
+      - home:/config
+    environment:
+      MT5_INSTALLER_URL: "${MT5_INSTALLER_URL:-}"
+      TZ: Africa/Johannesburg
+      DISABLE_SUDO: "true"
+      SELKIES_ALLOWED_ORIGINS: "${SELKIES_ALLOWED_ORIGINS:-http://127.0.0.1:17443}"
+      SELKIES_ENABLE_SHARING: "false"
+      SELKIES_COMMAND_ENABLED: "false"
+      SELKIES_AUDIO_ENABLED: "false"
+      SELKIES_MICROPHONE_ENABLED: "false"
+      SELKIES_GAMEPAD_ENABLED: "false"
+      SELKIES_WEBCAM_ENABLED: "false"
+      SELKIES_CPU_ENCODE_THREADING: "false"
+      SELKIES_FRAMERATE: "20,5-25"
+      SELKIES_ENCODER: h264enc
+      SELKIES_CLIPBOARD_SEAMLESS: "true"
+      SELKIES_MAC_CMD_AS_CTRL: "true"
+      SELKIES_FILE_TRANSFERS: upload,download
+      SELKIES_FILE_MANAGER_PATH: /config/Transfers
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/ >/dev/null && pgrep -x openbox >/dev/null && pgrep -x tint2 >/dev/null"]
+      start_period: 90s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      options:
+        max-size: 5m
+        max-file: "2"
+volumes:
+  home:
