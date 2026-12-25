@@ -28,6 +28,9 @@ services:
       SELKIES_GAMEPAD_ENABLED: "false"
       SELKIES_WEBCAM_ENABLED: "false"
       SELKIES_CPU_ENCODE_THREADING: "false"
+      # Use logical browser pixels on Retina displays. Wine keeps its normal DPI.
+      SELKIES_USE_CSS_SCALING: "${SELKIES_USE_CSS_SCALING:-true}"
+      SELKIES_SCALING_DPI: "${SELKIES_SCALING_DPI:-96}"
       SELKIES_FRAMERATE: "20,5-25"
       SELKIES_ENCODER: h264enc
       SELKIES_CLIPBOARD_SEAMLESS: "true"

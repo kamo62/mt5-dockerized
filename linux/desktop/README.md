@@ -14,6 +14,22 @@ HTTPS origin before deploying. Alternatively tunnel the port with
 http://127.0.0.1:17443 locally. This is one shared desktop per container.
 Only grant access to a trusted operator.
 
+## Display size
+
+The default is one remote pixel per logical browser pixel at 100% UI scaling.
+On a 2× Retina screen this uses a quarter of the pixels of HiDPI capture.
+The desktop follows the browser window. Set `SELKIES_USE_CSS_SCALING=false`
+in the deployment environment for native pixels. The starting DPI is
+`SELKIES_SCALING_DPI=96`.
+
+Selkies stores explicit choices per browser origin and screen. After changing
+hostnames, open Screen settings, select **Reset to Window**, turn **HiDPI
+(Pixel Perfect)** off and set **UI Scaling** to **100%**. These choices can
+override the server defaults. Set `SELKIES_USE_CSS_SCALING=true|locked` in
+the local Compose .env file to enforce browser-sized rendering even when
+a browser previously saved HiDPI. Check the taskbar and MT5 menus after reconnecting.
+Changing the Compose environment requires container recreation, which closes MT5.
+
 ## Test the desktop
 
 - Allow clipboard access in Chrome. Try text in both directions with Mousepad.
