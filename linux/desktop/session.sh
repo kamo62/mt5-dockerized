@@ -32,6 +32,9 @@ case "${1:-session}" in
       cp "$SESSION_DIR/gtk-settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
     fi
 
+    # Wine layered dialogs need a compositor on the bare Xvfb desktop.
+    xcompmgr -c >"$state_dir/xcompmgr.log" 2>&1 &
+
     wm=(openbox --sm-disable --config-file "$SESSION_DIR/rc.xml"
       --startup "$DESKTOP_DIR/session.sh apps")
     # Thunar needs a session bus.

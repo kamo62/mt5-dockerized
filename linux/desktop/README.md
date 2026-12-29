@@ -16,19 +16,22 @@ Only grant access to a trusted operator.
 
 ## Display size
 
-The default is one remote pixel per logical browser pixel at 100% UI scaling.
-On a 2× Retina screen this uses a quarter of the pixels of HiDPI capture.
-The desktop follows the browser window. Set `SELKIES_USE_CSS_SCALING=false`
-in the deployment environment for native pixels. The starting DPI is
-`SELKIES_SCALING_DPI=96`.
+The default captures native Retina pixels and pins UI scaling at 192 DPI so
+browser pointer coordinates stay aligned. The desktop follows the browser
+window. Wine is configured at 150% DPI (`LogPixels=144`) so MT5 text and
+controls match the Windows desktop layout; `mt5.sh` enforces both Wine DPI
+values on start.
 
-Selkies stores explicit choices per browser origin and screen. After changing
-hostnames, open Screen settings, select **Reset to Window**, turn **HiDPI
-(Pixel Perfect)** off and set **UI Scaling** to **100%**. These choices can
-override the server defaults. Set `SELKIES_USE_CSS_SCALING=true|locked` in
-the local Compose .env file to enforce browser-sized rendering even when
-a browser previously saved HiDPI. Check the taskbar and MT5 menus after reconnecting.
-Changing the Compose environment requires container recreation, which closes MT5.
+`SELKIES_USE_CSS_SCALING` defaults to `false|locked` and
+`SELKIES_SCALING_DPI` to `192`. Set `SELKIES_USE_CSS_SCALING=true` in a local
+Compose `.env` if you need the lower-bandwidth CSS-scaled rendering; that sends
+logical browser pixels and stretches the canvas, making panels larger relative
+to the screen. On a 1× display adjust `SELKIES_SCALING_DPI` and the Wine DPI
+values in `mt5.sh` accordingly. Changing the Compose environment requires
+container recreation, which closes MT5.
+
+The desktop session starts `xcompmgr`; without a compositor Wine's layered
+dialogs can appear as black rectangles over the MT5 window.
 
 ## Test the desktop
 

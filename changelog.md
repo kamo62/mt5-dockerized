@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- Default Selkies to browser-sized rendering at 96 DPI on high-density displays.
+- Default the Selkies desktop to native Retina capture at 192 DPI with Wine at
+  150% DPI, matching pointer coordinates and keeping MT5 panels compact like
+  the Windows desktop.
+- Run xcompmgr in the desktop session so Wine layered dialogs render correctly
+  instead of appearing as black rectangles.
 
 ## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
 
