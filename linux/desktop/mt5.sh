@@ -66,6 +66,16 @@ init_prefix() {
     || die "could not update the Wine registry"
   timeout 180 wine reg delete 'HKLM\Software\Microsoft\Windows NT\CurrentVersion\AeDebug' /f || true
   timeout 180 wine reg delete 'HKLM\Software\Wow6432Node\Microsoft\Windows NT\CurrentVersion\AeDebug' /f || true
+  set_wine_dpi
+}
+
+set_wine_dpi() {
+  # 150% DPI matches the Windows desktop reference and keeps MT5 panels compact
+  # while 192 DPI X output keeps browser pointer coordinates aligned.
+  timeout 180 wine reg add 'HKCU\Control Panel\Desktop' /v LogPixels /t REG_DWORD /d 144 /f \
+    || die "could not set Wine desktop DPI"
+  timeout 180 wine reg add 'HKCU\Software\Wine\Fonts' /v LogPixels /t REG_DWORD /d 144 /f \
+    || die "could not set Wine font DPI"
 }
 
 install_mt5() {
@@ -100,7 +110,7 @@ setup() {
   if [ -e "$link" ] && [ ! -L "$link" ]; then
     die "$link exists and is not a symlink"
   fi
-  if [ ! -f "$ready" ]; then init_prefix; fi
+  if [ ! -f "$ready" ]; then init_prefix; else set_wine_dpi; fi
 
   dir="$(install_dir)"
   if [ -z "$dir" ] || [ -f "$installing" ]; then
