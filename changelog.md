@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Default Selkies to browser-sized rendering at 96 DPI on high-density displays.
+- Run xcompmgr in the desktop session so Wine layered dialogs render correctly
+  instead of appearing as black rectangles.
 
 ## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
 

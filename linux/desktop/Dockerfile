@@ -8,7 +8,7 @@ RUN set -eu; \
     apt-get update; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       winehq-stable winbind cabextract fonts-liberation fonts-dejavu-core \
-      openbox tint2 thunar xterm mousepad adwaita-icon-theme xclip xdotool; \
+      openbox tint2 thunar xterm mousepad adwaita-icon-theme xclip xdotool xcompmgr; \
     apt-get clean
 FROM runtime AS desktop
 COPY session/ /opt/desktop/session/

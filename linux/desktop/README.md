@@ -30,6 +30,9 @@ the local Compose .env file to enforce browser-sized rendering even when
 a browser previously saved HiDPI. Check the taskbar and MT5 menus after reconnecting.
 Changing the Compose environment requires container recreation, which closes MT5.
 
+The desktop session starts `xcompmgr`; without a compositor Wine's layered
+dialogs can appear as black rectangles over the MT5 window.
+
 ## Test the desktop
 
 - Allow clipboard access in Chrome. Try text in both directions with Mousepad.
