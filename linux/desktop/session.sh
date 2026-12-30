@@ -35,6 +35,9 @@ case "${1:-session}" in
     # Wine layered dialogs need a compositor on the bare Xvfb desktop.
     xcompmgr -c >"$state_dir/xcompmgr.log" 2>&1 &
 
+    # Unmap a stale Wine cursor-clip window so it cannot swallow MT5 clicks.
+    python3 "$DESKTOP_DIR/input-guard.py" >"$state_dir/input-guard.log" 2>&1 &
+
     wm=(openbox --sm-disable --config-file "$SESSION_DIR/rc.xml"
       --startup "$DESKTOP_DIR/session.sh apps")
     # Thunar needs a session bus.

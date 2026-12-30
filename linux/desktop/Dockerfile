@@ -12,5 +12,5 @@ RUN set -eu; \
     apt-get clean
 FROM runtime AS desktop
 COPY session/ /opt/desktop/session/
-COPY --chmod=755 session.sh mt5.sh /opt/desktop/
+COPY --chmod=755 session.sh mt5.sh input-guard.py /opt/desktop/
 RUN printf '#!/bin/bash\nexec /opt/desktop/session.sh\n' > /defaults/startwm.sh

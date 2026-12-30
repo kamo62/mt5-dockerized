@@ -31,7 +31,9 @@ values in `mt5.sh` accordingly. Changing the Compose environment requires
 container recreation, which closes MT5.
 
 The desktop session starts `xcompmgr`; without a compositor Wine's layered
-dialogs can appear as black rectangles over the MT5 window.
+dialogs can appear as black rectangles over the MT5 window. It also runs a
+small input guard that unmaps a stale Wine cursor-clip window left behind after
+a drag or focus change, which otherwise blocks clicks to MT5.
 
 ## Test the desktop
 
