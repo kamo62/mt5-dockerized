@@ -7,6 +7,8 @@
   the Windows desktop.
 - Run xcompmgr in the desktop session so Wine layered dialogs render correctly
   instead of appearing as black rectangles.
+- Add a desktop input guard that unmaps a stale Wine cursor-clip window so MT5
+  clicks are not blocked after a drag or focus change.
 
 ## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
 

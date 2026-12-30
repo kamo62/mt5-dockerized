@@ -3,3 +3,4 @@
 !session/**
 !session.sh
 !mt5.sh
+!input-guard.py
