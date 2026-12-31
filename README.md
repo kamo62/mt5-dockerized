@@ -5,8 +5,9 @@
 Run the official MetaTrader 5 terminal and MetaEditor under Wine on Linux.
 Selkies streams the Openbox desktop to your browser. The home volume keeps
 your settings and files across container replacements. The desktop session
-includes `xcompmgr` and an input guard so Wine dialogs render correctly and a
-stale cursor-clip window cannot block clicks.
+includes `xcompmgr` and an input guard so Wine dialogs render correctly, a
+stale cursor-clip window cannot block clicks, and macOS Control-click opens
+context menus.
 
 ```bash
 cd linux/desktop

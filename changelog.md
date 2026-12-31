@@ -9,6 +9,8 @@
   instead of appearing as black rectangles.
 - Add a desktop input guard that unmaps a stale Wine cursor-clip window so MT5
   clicks are not blocked after a drag or focus change.
+- Extend the desktop input guard to release stuck right-button presses and
+  translate macOS Control-click to a right click for context menus.
 
 ## 4.0.0-alpha.2 - 2026-12-25 (Major prerelease)
 

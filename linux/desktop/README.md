@@ -33,7 +33,8 @@ container recreation, which closes MT5.
 The desktop session starts `xcompmgr`; without a compositor Wine's layered
 dialogs can appear as black rectangles over the MT5 window. It also runs a
 small input guard that unmaps a stale Wine cursor-clip window left behind after
-a drag or focus change, which otherwise blocks clicks to MT5. The guard writes
+a drag or focus change, releases a right-button press that never receives its
+release, and translates macOS Control-click to a right click. The guard writes
 recoveries to `/config/.local/state/desktop/input-guard.log`.
 
 ## Test the desktop
