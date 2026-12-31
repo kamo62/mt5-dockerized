@@ -10,7 +10,14 @@ RUN set -eu; \
       winehq-stable winbind cabextract fonts-liberation fonts-dejavu-core \
       openbox tint2 thunar xterm mousepad adwaita-icon-theme xclip xdotool xcompmgr; \
     apt-get clean
+
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS compiler
+RUN apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix
+COPY dialog-probe.c /
+RUN x86_64-w64-mingw32-gcc -Wall -Wextra -Werror -Os -s -mwindows /dialog-probe.c -o /dialog-probe.exe
+
 FROM runtime AS desktop
+COPY --from=compiler /dialog-probe.exe /opt/desktop/
 COPY session/ /opt/desktop/session/
 COPY --chmod=755 session.sh mt5.sh input-guard.py /opt/desktop/
 RUN printf '#!/bin/bash\nexec /opt/desktop/session.sh\n' > /defaults/startwm.sh

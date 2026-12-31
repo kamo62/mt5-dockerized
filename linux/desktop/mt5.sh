@@ -4,6 +4,7 @@
 #   mt5.sh start     set up on first run, then launch the terminal
 #   mt5.sh terminal  launch the installed terminal
 #   mt5.sh editor    launch the installed MetaEditor
+#   mt5.sh watch-dialogs   inspect an existing terminal in the same prefix
 #
 # Run as abc with HOME=/config and DISPLAY set. For an offline install, place
 # clean MT5 .exe files in "/config/.wine/drive_c/Program Files/MetaTrader 5"
@@ -141,8 +142,8 @@ launch() {
 
 mode="${1:-}"
 case "$mode" in
-  start | terminal | editor) [ "$#" -eq 1 ] || die "$mode takes no arguments" ;;
-  *) printf 'Usage: %s start|terminal|editor\n' "$0" >&2; exit 2 ;;
+  start | terminal | editor | watch-dialogs) [ "$#" -eq 1 ] || die "$mode takes no arguments" ;;
+  *) printf 'Usage: %s start|terminal|editor|watch-dialogs\n' "$0" >&2; exit 2 ;;
 esac
 
 [ "$(id -u)" -ne 0 ] || die "run as abc, not root"
@@ -159,6 +160,12 @@ if [ "$mode" = start ]; then
 fi
 
 case "$mode" in
+  watch-dialogs)
+    # Never initialise a prefix or start Wine while installation is in progress.
+    [ -f "$ready" ] && [ ! -f "$installing" ] || exit 0
+    xdotool search --onlyvisible --class '^terminal64[.]exe$' >/dev/null || exit 0
+    exec wine /opt/desktop/dialog-probe.exe
+    ;;
   start | terminal) launch terminal64.exe ;;
   editor) launch metaeditor64.exe ;;
 esac

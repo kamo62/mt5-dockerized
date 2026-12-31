@@ -1,14 +1,40 @@
 # Handoff
 
-Updated: 2026-12-31 16:17 SAST on MacBookPro
+Updated 31 December 2026 on MacBookPro
 
 ## State
 
-- Branch: `main`
-- HEAD: `adf76d4 Merge pull request #12 from kamo62/docs/update-current-state`
-- Pushed: yes. The right-click input-guard fix and documentation update are
-  being merged through their own PR on top of this commit.
-- Dirty: clean after that merge.
+- Commit `ec9b348` includes the right-click guard from
+  [PR #13](https://github.com/kamo62/mt5-dockerized/pull/13).
+- The tested server image with the dialog detector is
+  `linux-mt5-desktop:dialog-guard-aaab451ca6e6`. The live
+  Compose tag remains unchanged. The running container still has
+  the PR #13 guard and a launcher from before the Wine DPI change.
+
+## Position editor recovery
+
+On 30 December a diagnostic `xdotool windowclose` destroyed the Position
+editor's X11 window. Wine kept the Windows dialog open. On 31 December
+Chrome showed the context menu but **Modify or Delete** failed to display
+the editor. A read-only Win32 check found a visible MT5-owned `#32770`
+dialog with no `__wine_x11_whole_window` property. The MT5 owner retained
+its mapping.
+
+Never use `xdotool windowclose`, `windowkill` or `XDestroyWindow` on Wine
+windows. Use Escape or the dialog's title-bar X. For a confirmed orphan,
+follow [safe dialog handling and recovery](linux/desktop/README.md#safe-dialog-handling-and-recovery).
+Revalidate the live dialog before any native `WM_CLOSE`. Never reuse a
+previous process ID or handle to target a window.
+
+The previous recovery dismissed only the verified orphan through Wine.
+The Position editor then opened and closed twice in the operator's Chrome
+tab. No trade was submitted. MT5 and the EA stayed running. The temporary
+mouse and window recorders were stopped.
+
+The new guard logs `possible orphaned MT5 dialog` to
+`/config/.local/state/desktop/input-guard.log`. It performs no automatic
+dialog recovery. The probe uses a Wine 11 X11 property, so repeat the
+isolated check when changing Wine versions.
 
 ## Done
 
@@ -49,41 +75,28 @@ Updated: 2026-12-31 16:17 SAST on MacBookPro
 - Verified: live X tests confirmed a right-button press without a release was
   released by the guard and produced a mapped `276x650` context menu; a
   Control+left click also produced the context menu via the guard.
-- Verified: a Selkies browser preview at the same 1512x794 CSS (DPR 2) viewport
-  showed the context menu when right-clicked, and the X pointer moved to the
-  matching desktop coordinate. The preview client was closed after the check.
-- Verified: the new image contains the updated guard, compiles it, and has the
-  guard line in `/opt/desktop/session.sh`.
-- Verified: live container health is `healthy`, restart count 0; the Wine clip
-  window `0x1000001` is 1x1 and unmapped; `input-guard.log` records the two
-  right-click recovery tests.
-- Unverified: operator browser confirmation after refreshing the page and
-  reconnecting. The diagnostic preview client replaced the older primary
-  browser connection, so the page must be refreshed.
-- Unverified: any trade modification was not submitted.
+- Verified the detector in an isolated amd64 image with Wine 11, Xvfb, a
+  fresh prefix and a dummy terminal. The healthy dialog produced no warning.
+  Removing only the test dialog's mapping produced one warning across
+  repeated scans. The dialog stayed open and the test restored its mapping.
+  The probe exited after the dummy terminal closed.
+- The detector has not been tested against a live trading account. Do not
+  deliberately orphan a real dialog to test it.
 
 ## Resume
 
 ```bash
 cd /Users/kamogelo/Code/linux-mt5
-git pull
 git status --short --branch
+git diff HEAD --stat
 ```
 
 Server: `ssh -o BatchMode=yes 192.168.0.100` as `kamo`. Deployment directory is
-`/home/kamo/mt5-desktop-alpha2`. When a safe no-trade window is agreed, recreate
-`HF-MT5-Desktop` to boot the rebuilt image:
-
-```bash
-ssh -o BatchMode=yes 192.168.0.100
-cd /home/kamo/mt5-desktop-alpha2
-docker compose up -d
-```
-
-That restarts MT5 and the running EA. A plain container restart also keeps the
-updated guard through the writable-layer files. Check
-`/config/.local/state/desktop/input-guard.log` for clip-window or right-click
-recoveries if clicks fail again.
+`/home/kamo/mt5-desktop-alpha2`. A plain restart will not install the
+detector. For an authorised rollout, sync the reviewed desktop build context
+including `.dockerignore` and `dialog-probe.c`, preserve server-local settings,
+and validate Compose. Recreate only in an agreed window as this restarts
+MT5 and the EA. Check the guard log and the running probe after MT5 opens.
 
 ## Blockers
 

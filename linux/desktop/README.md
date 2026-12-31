@@ -37,8 +37,45 @@ a drag or focus change, releases a right-button press that never receives its
 release, and translates macOS Control-click to a right click. The guard writes
 recoveries to `/config/.local/state/desktop/input-guard.log`.
 
+## Safe dialog handling and recovery
+
+Dismiss a focused Position editor with **Escape** or its title-bar **X**.
+Avoid the **Close Position** action, which trades on the account. Never use
+`xdotool windowclose`, `windowkill` or `XDestroyWindow` on a Wine window.
+Removing the Linux window can leave the Windows dialog open inside MT5.
+Always check that the editor can open a second time after dismissing it.
+
+If **Modify or Delete** dismisses the menu but no editor appears, first check
+whether the editor is behind the chart with **Alt+Tab** in the remote desktop.
+Check the current session log before restarting anything.
+
+```bash
+docker compose exec desktop tail -n 30 /config/.local/state/desktop/input-guard.log
+```
+
+The guard starts a read-only Wine helper once the terminal is visible. On
+Wine 11 with X11, the helper checks visible, non-minimised standard dialogs
+(`#32770`) owned by MT5 in the same process. If the main window still has
+`__wine_x11_whole_window` and a dialog lacks it on two consecutive scans
+three seconds apart, the guard logs `possible orphaned MT5 dialog` once per
+incident. The warning contains a timestamp, Wine process ID and window
+handle. It omits window titles, account numbers and trade values. The probe
+never sends input or closes a dialog. A hidden, obscured or off-screen
+window with an intact mapping will not trigger this warning.
+
+For a persistent warning, have the operator confirm that the missing editor
+can be dismissed without losing edits. A maintainer can inspect the current
+Wine windows and send a native `WM_CLOSE` only to the confirmed orphaned
+Position dialog. Immediately before doing so, recheck its class, title,
+process, MT5 owner and missing X11 mapping. Never act on a logged handle
+alone. If identification is uncertain, leave the session running and agree
+on a safe maintenance window before restarting MT5 or any EA. After recovery,
+open and dismiss the editor twice without changing values or submitting.
+
 ## Test the desktop
 
+- From `linux/desktop`, run `python3 -B -m unittest -v test_input_guard` to
+  check alert timing, duplicate suppression and handling of unexpected output.
 - Allow clipboard access in Chrome. Try text in both directions with Mousepad.
   Use Ctrl+V inside a remote app if macOS shortcuts are intercepted.
 - Open Files in the left sidebar to transfer files. The panel's Uploads shortcut
