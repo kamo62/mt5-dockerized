@@ -33,7 +33,8 @@ container recreation, which closes MT5.
 The desktop session starts `xcompmgr`; without a compositor Wine's layered
 dialogs can appear as black rectangles over the MT5 window. It also runs a
 small input guard that unmaps a stale Wine cursor-clip window left behind after
-a drag or focus change, which otherwise blocks clicks to MT5.
+a drag or focus change, which otherwise blocks clicks to MT5. The guard writes
+recoveries to `/config/.local/state/desktop/input-guard.log`.
 
 ## Test the desktop
 
@@ -50,7 +51,8 @@ a drag or focus change, which otherwise blocks clicks to MT5.
 - Use `docker compose stats --no-stream` and `docker compose logs --tail 40`
   to check resource use and streaming. Desktop health checks the web service,
   panel and window manager. Check MT5 separately in
-  /config/.local/state/desktop/mt5.log. First boot uses the
+  /config/.local/state/desktop/mt5.log and the input guard in
+  /config/.local/state/desktop/input-guard.log. First boot uses the
   [official MetaQuotes installer](https://www.metatrader5.com/en/download).
   To choose a broker installer, set `MT5_INSTALLER_URL` in `.env` before first
   boot. An existing Wine prefix keeps its installation and profiles.
