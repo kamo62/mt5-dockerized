@@ -1,12 +1,13 @@
 # Handoff
 
-Updated: 2026-12-30 20:45 SAST on MacBookPro
+Updated: 2026-12-31 13:14 SAST on MacBookPro
 
 ## State
 
 - Branch: `main`
-- HEAD: `25be944 Merge pull request #10 from kamo62/fix/stale-cursor-clip`
-- Pushed: yes, `main` matches `origin/main`.
+- HEAD: `68cffaa Merge pull request #11 from kamo62/docs/handoff-20261230`
+- Pushed: yes. This documentation refresh is merged through its own PR on top of
+  this commit.
 - Dirty: clean.
 
 ## Done
@@ -22,12 +23,8 @@ Updated: 2026-12-30 20:45 SAST on MacBookPro
   on WV-HTPC.
 - Preserved rollback tag
   `linux-mt5-desktop:4.0.0-alpha.2-before-input-guard` on `95d218aed0a9`.
-- Saved image tarballs on NVMe:
-  `/var/lib/ssd/mt5-desktop-images/linux-mt5-desktop-4.0.0-alpha.2-020f56440fcb.tar`
-  with SHA-256 `9781c23de7402cda39f38855a73027a417ae869d3969316f0ba4fdf5a8e2dda5`,
-  and
-  `/var/lib/ssd/mt5-desktop-images/linux-mt5-desktop-4.0.0-alpha.2-before-input-guard-95d218aed0a9.tar`
-  with SHA-256 `9de8ec188466feabae814fa1da250900bc461ceccecd13394269eecf45c7594c`.
+- No image tarballs are kept on the SSD. Rollback uses pinned Docker image tags
+  and git history; `/var/lib/ssd/mt5-desktop-images` is empty.
 - Live container `HF-MT5-Desktop` is healthy and still runs its original image
   `sha256:4d0eca80065d2114b539988aa3a9e483dce1c9eec9ff01054e12884d62c360d9`
   because it was not recreated. The running container has the guard script and
@@ -37,11 +34,14 @@ Updated: 2026-12-30 20:45 SAST on MacBookPro
 - Earlier PR [#9](https://github.com/kamo62/mt5-dockerized/pull/9) is included in
   the new image: `xcompmgr -c` and native Retina/Selkies 192 DPI with Wine 150%
   DPI.
+- Documentation in `README.md`, `linux/desktop/README.md`, `changelog.md` and
+  this file is updated on `main` for the compositor, DPI and input-guard setup.
 
 ## Verified vs unverified
 
 - Verified: `bash -n linux/desktop/session.sh` and
-  `python3 -m py_compile linux/desktop/input-guard.py` passed.
+  `python3 -m py_compile linux/desktop/input-guard.py` passed; `git diff --check`
+  passed for the documentation update.
 - Verified: the guard was tested on an isolated Xvfb display with a Wine test
   application calling `ClipCursor`: the mapped 900x600 InputOnly clip window
   `0x800001` was unmapped after 1.5 idle seconds and the next click reached the
@@ -78,8 +78,9 @@ cd /home/kamo/mt5-desktop-alpha2
 docker compose up -d
 ```
 
-That restarts MT5 and the running EA. Check the guard log at
-`/config/.local/state/desktop/input-guard.log` if clicks fail again.
+That restarts MT5 and the running EA. A plain container restart also keeps the
+guard through the patched session files in the running container. Check the guard
+log at `/config/.local/state/desktop/input-guard.log` if clicks fail again.
 
 ## Blockers
 
@@ -88,4 +89,5 @@ That restarts MT5 and the running EA. Check the guard log at
 - Note for future diagnosis: `xwd -root` on this Xvfb multi-visual screen hides
   Wine popup windows and made dialogs look transparent; use an XGetImage(root)
   capture (PPM) to inspect the real framebuffer.
-- No background jobs are being watched.
+- No background jobs are being watched beyond the intended live container,
+  `xcompmgr` and `input-guard.py`.
