@@ -7,7 +7,9 @@ Selkies streams the Openbox desktop to your browser. The home volume keeps
 your settings and files across container replacements. The desktop session
 includes `xcompmgr` and an input guard so Wine dialogs render correctly, a
 stale cursor-clip window cannot block clicks, and macOS Control-click opens
-context menus.
+context menus. The guard also logs suspected orphaned MT5 dialogs. See
+[safe dialog handling and recovery](linux/desktop/README.md#safe-dialog-handling-and-recovery)
+if **Modify or Delete** leaves the chart visible.
 
 ```bash
 cd linux/desktop

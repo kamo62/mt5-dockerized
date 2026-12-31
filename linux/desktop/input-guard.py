@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Keep Wine pointer input usable on the desktop.
 
-The guard handles three Wine/Selkies issues:
+The guard handles these Wine/Selkies issues:
 
 * A stale Wine cursor-clip window is unmapped so it does not swallow clicks.
 * A right-button press that never receives its release (seen with macOS
   tap-to-click two-finger taps) is released so the menu can open.
 * Control-click is translated to a right click so macOS Control-click opens
   context menus even when the browser does not send a right-button event.
+* MT5 dialogs missing their X11 window are reported only. Never dismiss them.
 """
 import ctypes
+import re
+import subprocess
+import threading
 import time
 from ctypes import (
     POINTER,
@@ -67,6 +71,48 @@ class XWindowAttributes(Structure):
 ErrorHandler = ctypes.CFUNCTYPE(c_int, c_void_p, c_void_p)
 
 
+def report_missing_dialogs(scans):
+    """Ignore transient window recreation and report each incident once."""
+    previous = set()
+    reported = set()
+    for line in scans:
+        # Wine can also write diagnostics. Never copy arbitrary text into alerts.
+        tokens = line.split()
+        if not all(re.fullmatch(r"[0-9]+:[0-9a-fA-F]+", token) for token in tokens):
+            previous.clear()
+            continue
+        current = set(tokens)
+        reported.intersection_update(current)
+        for identity in current.intersection(previous) - reported:
+            pid, hwnd = identity.split(":")
+            print(
+                time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                f"possible orphaned MT5 dialog pid={pid} hwnd=0x{hwnd} "
+                "missing X11 window (log only)",
+                flush=True,
+            )
+            reported.add(identity)
+        previous = current
+
+
+def watch_dialogs():
+    # Keep Wine startup and blocking reads off the pointer polling loop.
+    while True:
+        try:
+            with subprocess.Popen(
+                ["/opt/desktop/mt5.sh", "watch-dialogs"],
+                stdout=subprocess.PIPE,
+                encoding="ascii",
+                errors="replace",
+            ) as probe:
+                report_missing_dialogs(probe.stdout)
+            if probe.returncode:
+                print(f"dialog probe exited with status {probe.returncode}", flush=True)
+        except OSError as error:
+            print(f"dialog probe unavailable: {error}", flush=True)
+        time.sleep(10)
+
+
 def main():
     x = ctypes.CDLL("libX11.so.6")
     x.XOpenDisplay.argtypes = [ctypes.c_char_p]
@@ -116,6 +162,7 @@ def main():
     display = x.XOpenDisplay(None)
     if not display:
         return 1
+    threading.Thread(target=watch_dialogs, daemon=True).start()
     root = x.XDefaultRootWindow(display)
     ctrl_codes = [
         code

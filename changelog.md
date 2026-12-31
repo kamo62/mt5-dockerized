@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Log suspected orphaned MT5 dialogs without closing them. Document how to
+  dismiss and recover a Position editor safely under Wine.
 - Default the Selkies desktop to native Retina capture at 192 DPI with Wine at
   150% DPI, matching pointer coordinates and keeping MT5 panels compact like
   the Windows desktop.

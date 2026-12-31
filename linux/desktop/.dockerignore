@@ -4,3 +4,4 @@
 !session.sh
 !mt5.sh
 !input-guard.py
+!dialog-probe.c
